@@ -1,0 +1,698 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>HBD MANYA</title>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;1,400&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+* { box-sizing: border-box; }
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffeef2 0%, #fde8f0 40%, #f8d7e1 100%);
+    color: #5a3e47;
+    min-height: 100vh;
+}
+body::before {
+    content: "";
+    position: fixed;
+    width: 100%;
+    height: 100%;
+    background-image: radial-gradient(#ffffff80 1px, transparent 1px);
+    background-size: 40px 40px;
+    opacity: 0.3;
+    z-index: -1;
+}
+.hearts-bg {
+    position: fixed;
+    width: 100%; height: 100%;
+    pointer-events: none;
+    z-index: -1;
+    overflow: hidden;
+}
+.heart-float {
+    position: absolute;
+    font-size: 14px;
+    opacity: 0.15;
+    animation: floatUp linear infinite;
+}
+@keyframes floatUp {
+    0% { transform: translateY(100vh) rotate(0deg); opacity: 0.15; }
+    100% { transform: translateY(-100px) rotate(20deg); opacity: 0; }
+}
+
+.top-bar {
+    background: #e7a9b7;
+    color: white;
+    text-align: center;
+    padding: 10px;
+    font-size: 12px;
+    letter-spacing: 1px;
+    font-weight: 500;
+}
+
+.navbar {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    padding: 18px 20px;
+    flex-wrap: wrap;
+}
+.navbar a {
+    text-decoration: none;
+    color: #5a3e47;
+    font-size: 13px;
+    cursor: pointer;
+    padding: 7px 18px;
+    border-radius: 20px;
+    background: #fff5f7cc;
+    border: 1px solid #f0c4d0;
+    transition: all 0.3s;
+}
+.navbar a:hover {
+    background: #e7a9b7;
+    color: white;
+}
+
+.main {
+    text-align: center;
+    padding: 40px 20px 20px;
+}
+.main h1 {
+    font-family: 'Playfair Display', serif;
+    font-size: 42px;
+    margin: 0 0 8px;
+    background: linear-gradient(135deg, #c96c8a, #e7a9b7);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+.main .heart-emoji { font-size: 36px; display: block; margin-bottom: 8px; }
+.main p {
+    font-size: 14px;
+    color: #7a5a65;
+    margin-bottom: 28px;
+    font-style: italic;
+}
+
+.buttons {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+    margin-bottom: 50px;
+}
+.buttons button {
+    padding: 11px 22px;
+    border-radius: 25px;
+    border: none;
+    background: #e7a9b7;
+    color: white;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    transition: all 0.3s;
+    box-shadow: 0 4px 15px #e7a9b730;
+}
+.buttons button:hover {
+    background: #c96c8a;
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px #e7a9b750;
+}
+
+.photo-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 15px;
+    max-width: 900px;
+    margin: 30px auto;
+}
+.photo-grid img {
+    width: 100%;
+    height: 180px;
+    object-fit: cover;
+    border-radius: 15px;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+}
+.photo-grid img:hover {
+    transform: scale(1.05);
+    box-shadow: 0 8px 25px #e7a9b750;
+}
+
+.photo-modal {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: rgba(0,0,0,0.7);
+    justify-content: center;
+    align-items: center;
+    z-index: 2000;
+}
+.photo-modal img {
+    max-width: 80%;
+    max-height: 80%;
+    border-radius: 20px;
+}
+
+.letters-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 30px;
+    max-width: 900px;
+    margin: 40px auto;
+}
+
+.letter-card {
+    position: relative;
+    height: 160px;
+    background: #ffeef2;
+    border-radius: 12px;
+    cursor: pointer;
+    overflow: hidden;
+    transition: all 0.4s ease;
+    box-shadow: 0 8px 25px #e7a9b740;
+}
+.letter-card::before {
+    content: "";
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 50%;
+    background: #e7a9b7;
+    clip-path: polygon(0 0, 50% 100%, 100% 0);
+    transition: transform 0.4s ease;
+    transform-origin: top;
+}
+.letter-paper {
+    position: absolute;
+    inset: 0;
+    padding: 20px;
+    text-align: center;
+    transform: translateY(40px);
+    transition: all 0.4s ease;
+}
+.letter-paper h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 16px;
+    color: #c96c8a;
+}
+.letter-card:hover::before {
+    transform: rotateX(180deg);
+}
+.letter-card:hover .letter-paper {
+    transform: translateY(0);
+}
+
+.memories-intro {
+    text-align: center;
+    margin: 10px 0 30px;
+}
+.memories-intro h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 26px;
+    color: #c96c8a;
+    margin-bottom: 4px;
+}
+.memories-intro p {
+    font-size: 13px;
+    color: #9a7080;
+    font-style: italic;
+}
+
+.memories-grid {
+    display: flex;
+    flex-direction: column;
+    gap: 24px;
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 0 20px 60px;
+}
+
+.memory-card {
+    background: #fff8fa;
+    border-radius: 20px;
+    box-shadow: 0 8px 30px #e7a9b720;
+    border: 1px solid #f5d0dc;
+    overflow: hidden;
+    display: flex;
+    align-items: stretch;
+    transition: transform 0.3s, box-shadow 0.3s;
+    animation: fadeSlideUp 0.6s ease both;
+}
+.memory-card:nth-child(2) { animation-delay: 0.1s; }
+.memory-card:nth-child(3) { animation-delay: 0.2s; }
+.memory-card:nth-child(4) { animation-delay: 0.3s; }
+
+@keyframes fadeSlideUp {
+    from { opacity: 0; transform: translateY(30px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.memory-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px #e7a9b735;
+}
+
+.memory-card.reverse { flex-direction: row-reverse; }
+
+.memory-photo {
+    width: 250px;
+    height: 250px;
+    flex-shrink: 0;
+    position: relative;
+    overflow: hidden;
+    border-radius: 15px;
+    background: linear-gradient(135deg, #fde8f0, #f5c5d5);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+.memory-photo img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    display: block;
+}
+.memory-photo .photo-placeholder {
+    font-size: 50px;
+    opacity: 0.4;
+}
+.date-badge {
+    position: absolute;
+    top: 12px;
+    left: 12px;
+    background: #c96c8aee;
+    color: white;
+    font-size: 11px;
+    padding: 4px 10px;
+    border-radius: 12px;
+    font-weight: 500;
+}
+.memory-card.reverse .date-badge {
+    left: auto;
+    right: 12px;
+}
+
+.memory-content {
+    padding: 28px 28px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    flex: 1;
+}
+.memory-content h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 22px;
+    color: #c96c8a;
+    margin: 0 0 10px;
+}
+.memory-content p {
+    font-size: 13px;
+    color: #7a5a65;
+    line-height: 1.7;
+    margin: 0 0 20px;
+}
+.play-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 20px;
+    border: none;
+    background: linear-gradient(135deg, #e7a9b7, #c96c8a);
+    color: white;
+    font-size: 13px;
+    font-family: 'Poppins', sans-serif;
+    cursor: pointer;
+    width: fit-content;
+    transition: all 0.3s;
+    box-shadow: 0 4px 15px #c96c8a30;
+}
+.play-btn:hover {
+    transform: translateX(4px);
+    box-shadow: 0 6px 20px #c96c8a40;
+}
+.play-btn::after { content: " →"; }
+
+.footer-quote {
+    text-align: center;
+    padding: 30px 20px 50px;
+    font-size: 15px;
+    color: #9a7080;
+    font-style: italic;
+    font-family: 'Playfair Display', serif;
+}
+.footer-quote span { font-size: 18px; }
+
+.section {
+    display: none;
+    padding: 50px 30px;
+    text-align: center;
+    animation: fadeSlideUp 0.5s ease both;
+}
+.section h2 {
+    font-family: 'Playfair Display', serif;
+    font-size: 28px;
+    color: #c96c8a;
+}
+
+.backBtn {
+    position: fixed;
+    top: 20px;
+    left: 20px;
+    padding: 9px 18px;
+    border-radius: 20px;
+    border: none;
+    background: #e7a9b7;
+    color: white;
+    cursor: pointer;
+    display: none;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+    z-index: 999;
+    box-shadow: 0 4px 15px #e7a9b740;
+    transition: all 0.3s;
+}
+.backBtn:hover { background: #c96c8a; }
+
+.modal-overlay {
+    display: none;
+    position: fixed;
+    inset: 0;
+    background: #5a3e4780;
+    z-index: 1000;
+    align-items: center;
+    justify-content: center;
+    backdrop-filter: blur(4px);
+}
+.modal-overlay.active { display: flex; }
+.modal-box {
+    background: #fff8fa;
+    border-radius: 24px;
+    padding: 40px;
+    max-width: 480px;
+    width: 90%;
+    text-align: center;
+    box-shadow: 0 20px 60px #c96c8a30;
+    animation: fadeSlideUp 0.4s ease both;
+    max-height: 80vh;
+    overflow-y: auto;
+}
+.modal-box h3 {
+    font-family: 'Playfair Display', serif;
+    font-size: 24px;
+    color: #c96c8a;
+    margin-bottom: 12px;
+}
+.modal-box p {
+    font-size: 14px;
+    color: #7a5a65;
+    line-height: 1.7;
+    margin-bottom: 24px;
+    white-space: pre-line;
+    text-align: left;
+}
+.modal-close {
+    padding: 10px 24px;
+    border-radius: 20px;
+    border: none;
+    background: #e7a9b7;
+    color: white;
+    cursor: pointer;
+    font-family: 'Poppins', sans-serif;
+    font-size: 13px;
+}
+.modal-close:hover { background: #c96c8a; }
+</style>
+</head>
+<body>
+<audio id="paperSound" src="https://www.fesliyanstudios.com/play-mp3/387"></audio>
+<div class="hearts-bg" id="heartsBg"></div>
+
+<div class="top-bar">
+    HAPPY BIRTHDAY TO THE MOST LOVING, SUPPORTING AND CARING HUMAN BEING OUT THERE
+</div>
+
+<button class="backBtn" id="backBtn" onclick="goHome()">← Back</button>
+
+<!-- HOME -->
+<div id="home">
+    <div class="main">
+        <span class="heart-emoji">🌸</span>
+        <h1>ESPECIALLY MADE FOR YOU</h1>
+        <div class="buttons">
+            <button onclick="showSection('scrapbook')">Open Scrapbook</button>
+            <button onclick="showSection('photos')">Photos</button>
+            <button onclick="showSection('letters')">Read Letters</button>
+        </div>
+    </div>
+
+    <div class="memories-intro">
+        <h2>Our Story</h2>
+    </div>
+
+    <div class="memories-grid">
+
+        <div class="memory-card">
+            <div class="memory-photo">
+                <img src="first hangout.jpeg" alt="memory photo">
+                <div class="date-badge">April 2, 2023</div>
+            </div>
+            <div class="memory-content">
+                <h3>First Hangout</h3>
+                <p>Our first hangout with my sister and we were like 6 yrs old kids getting fascinated by novels and first outing lol.</p>
+                <button class="play-btn" onclick="openMemory('First Hangout', 'The day we first went out together along with my didi and mayuri didi ofc. in the daryaganj we went so wild both of us spent around 1k each on novels lol and look at us now and later when we went to sundar garden yay. It was our first ever outing to delhi with my sister but still our first. we were so wild in the past lmao. i do miss those times when we used to get fascinated by every little thing we were so cringe but happy 💕')">Play Memory</button>
+            </div>
+        </div>
+
+        <div class="memory-card reverse">
+            <div class="memory-photo">
+                <img src="haridwar trip1.jpeg" alt="memory photo">
+                <div class="date-badge">June 18, 2023</div>
+            </div>
+            <div class="memory-content">
+                <h3>Haridwar Trip</h3>
+                <p>Our first trip with your family, most unforgettable experience ever no trip will ever be like that to me.</p>
+                <button class="play-btn" onclick="openMemory('Haridwar Trip', 'The day we went on that trip....just wow we did not really get to go anywhere like that again. Best trip ever we made so many people jealous that they kinda hexed our trips that is why we did not get to go on a trip like that again. Buri nazar indeed bhai. But wooooowie we got our own room for bakchodi and we ate so much junk and enjoyed ourselves likeeeeee bro we can never compare that trip to any trip we might go in future i am sure seriously bro it is the best haridwar trip ever i did not go there after that lol. 🌷')">Play Memory</button>
+            </div>
+        </div>
+
+        <div class="memory-card">
+            <div class="memory-photo">
+                <img src="adventure island2.jpeg" alt="memory photo">
+                <div class="date-badge">March 11, 2024</div>
+            </div>
+            <div class="memory-content">
+                <h3>Adventure Island</h3>
+                <p>The time when we had fun on that fuckass adventure island when it was on discounted but most of the rides were off.</p>
+                <button class="play-btn" onclick="openMemory('Adventure Island', 'Bro can you freaking believe we went there thinking it would be such a good place. it was but i wanted to try out more risky rides but those a-holes had most of the good rides off but still we had fun and at that time my mom was not at home as well lol it was such good times we had the whole house to ourselves but still bhai it was a good place nonetheless i still have the band lol let us go there again when all the rides will be available it was such a fun experience since we do not get to go to mela together 🩷')">Play Memory</button>
+            </div>
+        </div>
+
+    </div>
+
+    <div class="footer-quote">
+        "You'll always be my person." <span>🩷</span>
+    </div>
+</div>
+
+<!-- SECTIONS -->
+<div class="section" id="scrapbook">
+    <div style="width:100%; max-width:900px; margin:0 auto;">
+        <iframe src="https://pubhtml5.com/bookcase/fphpf" width="100%" height="600" frameborder="0" scrolling="no"></iframe>
+    </div>
+</div>
+
+<div class="section" id="photos">
+    <div class="photo-grid">
+        <img src="fav1.jpeg" onclick="openPhoto(this.src)">
+        <img src="fav2.jpeg" onclick="openPhoto(this.src)">
+        <img src="fav3.jpeg" onclick="openPhoto(this.src)">
+        <img src="fav4.jpeg" onclick="openPhoto(this.src)">
+        <img src="fav5.jpeg" onclick="openPhoto(this.src)">
+        <img src="fav6.jpeg" onclick="openPhoto(this.src)">
+        <img src="fav7.jpeg" onclick="openPhoto(this.src)">
+        <img src="fav8.jpeg" onclick="openPhoto(this.src)">
+        <img src="fav9.jpeg" onclick="openPhoto(this.src)">
+        <img src="fav10.jpeg" onclick="openPhoto(this.src)">
+        <img src="fav11.jpeg" onclick="openPhoto(this.src)">
+        <img src="fav12.jpeg" onclick="openPhoto(this.src)">
+        <img src="fav13.jpeg" onclick="openPhoto(this.src)">
+        <img src="fav14.jpeg" onclick="openPhoto(this.src)">
+        <img src="fav15.jpeg" onclick="openPhoto(this.src)">
+    </div>
+    <p style="color:#7a5a65;">Our favourite pictures together.</p>
+</div>
+
+<div class="section" id="letters">
+    <h2>Letters</h2>
+    <div class="letters-grid">
+        <div class="letter-card" onclick="openLetter('letter1')">
+            <div class="letter-paper"><h3>Open when you miss me</h3></div>
+        </div>
+        <div class="letter-card" onclick="openLetter('letter2')">
+            <div class="letter-paper"><h3>Open when you miss us</h3></div>
+        </div>
+        <div class="letter-card" onclick="openLetter('letter3')">
+            <div class="letter-paper"><h3>Open when you have a bad day</h3></div>
+        </div>
+        <div class="letter-card" onclick="openLetter('letter4')">
+            <div class="letter-paper"><h3>Open on your birthday</h3></div>
+        </div>
+        <div class="letter-card" onclick="openLetter('letter5')">
+            <div class="letter-paper"><h3>Open when you think I'm busy</h3></div>
+        </div>
+    </div>
+</div>
+
+<!-- MODALS -->
+<div class="photo-modal" id="photoModal" onclick="closePhoto()">
+    <img id="fullPhoto">
+</div>
+
+<div class="modal-overlay" id="memoryModal" onclick="closeModal(event)">
+    <div class="modal-box">
+        <h3 id="modalTitle"></h3>
+        <p id="modalText"></p>
+        <button class="modal-close" onclick="closeMemory()">Close 🌸</button>
+    </div>
+</div>
+
+<script>
+// Floating hearts
+const heartsBg = document.getElementById('heartsBg');
+const heartsArr = ['💗','✨','🌸','💕','🩷','💫','🌷'];
+for (let i = 0; i < 18; i++) {
+    const h = document.createElement('div');
+    h.className = 'heart-float';
+    h.textContent = heartsArr[Math.floor(Math.random() * heartsArr.length)];
+    h.style.left = Math.random() * 100 + '%';
+    h.style.animationDuration = (8 + Math.random() * 12) + 's';
+    h.style.animationDelay = (Math.random() * 10) + 's';
+    h.style.fontSize = (10 + Math.random() * 14) + 'px';
+    heartsBg.appendChild(h);
+}
+
+function showSection(sectionId) {
+    document.getElementById("home").style.display = "none";
+    document.querySelectorAll(".section").forEach(s => s.style.display = "none");
+    document.getElementById(sectionId).style.display = "block";
+    document.getElementById("backBtn").style.display = "block";
+    window.scrollTo(0, 0);
+}
+
+function goHome() {
+    document.querySelectorAll(".section").forEach(s => s.style.display = "none");
+    document.getElementById("home").style.display = "block";
+    document.getElementById("backBtn").style.display = "none";
+    window.scrollTo(0, 0);
+}
+
+function openPhoto(src) {
+    document.getElementById("photoModal").style.display = "flex";
+    document.getElementById("fullPhoto").src = src;
+}
+
+function closePhoto() {
+    document.getElementById("photoModal").style.display = "none";
+}
+
+// FIX 1: openMemory now takes title AND text as separate arguments
+function openMemory(title, text) {
+    document.getElementById('modalTitle').textContent = title;
+    document.getElementById('modalText').textContent = text;
+    document.getElementById('memoryModal').classList.add('active');
+}
+
+function closeMemory() {
+    document.getElementById('memoryModal').classList.remove('active');
+}
+
+function closeModal(e) {
+    if (e.target === document.getElementById('memoryModal')) closeMemory();
+}
+
+// FIX 2: All letter strings now use backticks (template literals) to avoid quote conflicts
+const letters = {
+    letter1: `First of all, stop being sad and missing me too much. It's getting emotional. I miss you too, obviously. Life has been so weird without you here to annoy me properly.
+
+I really do miss our random nonsense talks, the unhinged laughter, the gossip, the stupid jokes, and those moments where we said one word and somehow understood everything. Disturbing levels of friendship.
+
+Just because we're not together right now doesn't mean anything changed. You're still my person, still my favourite human to be around, still someone I care about way more than I act like.
+
+Take care of yourself, eat something, drink water, and don't replace me with anyone boring.
+
+Miss you a lot,
+Your equally chaotic friend.`,
+
+    letter2: `Are you missing us? Missing how we used to hangout daily and took it for granted?
+
+How we sat in the maths class giggling and not paying attention to those boring numbers and ass formulas god I hate maths but that somehow that was my favourite period just so we could giggle through it and yap about life and judge people lol.
+
+Nostalgia has a way of showing up so randomly fr whenever I'm in college and I see two people laughing and giggling and being so carefree ngl I get a bit jealous and it reminds me about us and it makes me smile even if I have made friends in college but none of them will ever come close to you.
+
+I still show my friends our photos and our weird ass random videos and I feel so grateful whenever they say that they have drifted apart from their friends but I have not. I always brag about you and I always mention you among my friends and families always. I am just busy but that does not mean I am drifting apart from us. I don't want us to be strangers just because of daily life because if I were to compromise on this too then what's life even about then?
+
+I miss the random conversations, the jokes that made no sense to anyone else, the comfort, the chaos, the little moments that looked ordinary but never felt ordinary.
+
+Also whenever I hear that song "dekha hi nahi" I always think about you in "kitne phool dekhe mene tere jaisa koi mehka hi nahi" this part of the song.
+
+We may not hangout more now but you'll always be in my mind randomly popping up when I see anything in pairs or when I'm eating anything good I want to share with you, when I see something beautiful I want to send a pic to you, and when I'm laughing I want it to be you who I'm laughing with.`,
+
+    letter3: `So if something bad happened today — someone was mean, family drama, or just a depressing day of overthinking — whatever happened today, I need you to know one bad day does not mean a bad life. A heavy day is just a heavy day. DO NOT HURT YOURSELF just because of a bad day it will pass it always has. Do you even remember what you were thinking 2 years back on this very day? No right? You might have been crying about something or maybe being happy about something you don't remember any of it so just stop overthinking no need to be so serious about life everytime we are here to die anyways so what's the rush.
+
+You are allowed to be upset. You are allowed to cry, complain, go silent, eat a snack in anger, stare at the ceiling, and do whatever — just please remember not to hurt yourself. You're already going through so much mentally, no need to go through it physically too.
+
+Take a shower if you can. Change your clothes. Drink water. Put your phone down for a bit. And just listen to some soothing music, not sad ones ok?
+
+Remember to take care of yourself always. Love you always ♡`,
+
+    letter4: `Wow it's your last teen year now! Look at how far we have come — we met in class 6th, probably 11-12ish, we never thought this far did we? Because I sure as hell did not. I was so sure that I was never gonna leave that hellhole of school lol. But anyways we will never be teens again. Shit bc I don't like growing up. We're still so cringe like we used to be in class 9-10th lol but at least we're happy when we're cringe so that's what matters. Enjoy your last teen year because we'll never be this young again. We're only growing older and busier by the day and maybe more serious about life but nothing is worth more than your inner peace. Make this the year to throw out unnecessary people who drain you from your life and start again. Enjoy a bit before we become boring adults who are never free for fun (college life does that to a person but yeah let's still try to not change despite all that).
+
+Today is about you. You made it through another year of crying, laughing, hurting and overthinking so just celebrate this day of surviving the year at the very least. I know you don't like to celebrate much but this is the only time where I get to express myself so freely so yes I'm gonna get wild on your bday.
+
+I hope this year turns out to be good for you after whatever you went through last year. I hope you move out and find your peace and identity — not just as a responsible sibling and daughter but as a human being. You do not have to carry it all by yourself always, just be yourself and whatever happens, happens. No need to overthink everything even if you can't help it.
+
+Lastly I'm really glad you were born to be here by my side and gave me such beautiful memories to hold onto and genuine laughter and late night talks. I just wanted to tell you how grateful I am for you, for being here, for making me your priority and asking me how I'm doing when you struggle yourself. So yeah thankssss a lottt.
+
+Once again HAPPIEST BIRTHDAY TO YOU 🎊`,
+
+    letter5: `I'm probably busy doing something terribly important. Or just sleeping. Either way, you've been left with this letter instead of my presence. Lol.
+
+I know you probably came here because you miss me, need me, want to talk to me. If you feel like you can't reach out to me then read this.
+
+First things first, breathe. I'm not going anywhere — maybe a bit busy with this college stuff or maybe sleeping my way through life — but you can hit me up anytime you want to talk. It's just my phone's on silent or vibrate most of the time so I don't really see the calls sometimes.
+
+Second, whatever is bothering you right now will pass. Maybe not right now or today, but it will. Give it time and everything will be fine. If it doesn't get fine then it wasn't worth stressing about.
+
+Third, be nice to yourself while I'm busy. Eat your meals, drink water, and stop overthinking about life and family.
+
+If people are annoying you, mute them mentally. If your parents are being like that again leave it, protect your peace and step away when you can. And maybe journal to feel better (I can buy you more just let me know when you need some).
+
+And I know life has gotten us both caught up with busy schedules different from each other but I'm still here whenever you need me. Stop overthinking — no one will replace you. I literally made a website just for you. Just to let you know, this is my first time making one lol.
+
+I'm sorry most days I'm tired enough to not hangout with you or call you. I don't like this college drama fr. I just want us to go back to khi khi karna in maths class.
+
+Miss you lotssssssss. 💕`
+};
+
+const letterTitles = {
+    letter1: "Open when you miss me",
+    letter2: "Open when you miss us",
+    letter3: "Open when you have a bad day",
+    letter4: "Open on your birthday",
+    letter5: "Open when you think I'm busy"
+};
+
+function openLetter(id) {
+    const sound = document.getElementById("paperSound");
+    if (sound) { sound.currentTime = 0; sound.play(); }
+    document.getElementById('modalTitle').textContent = letterTitles[id];
+    document.getElementById('modalText').textContent = letters[id];
+    document.getElementById('memoryModal').classList.add('active');
+}
+</script>
+</body>
+</html>
